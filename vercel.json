@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "api/*.py", "use": "@vercel/python" }
+  ],
+  "routes": [
+    { "src": "/api/episode", "dest": "/api/episode.py" },
+    { "src": "/api/episode/(.*)/(.*)/(.*)", "dest": "/api/get_episode.py" },
+    { "src": "/api/list/(.*)/(.*)", "dest": "/api/list_episodes.py" },
+    { "src": "/api/delete/(.*)/(.*)/(.*)", "dest": "/api/delete.py" }
+  ]
+}
